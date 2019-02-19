@@ -436,3 +436,49 @@ Intel Core i5-7360U CPU 2.30GHz (Kaby Lake), 1 CPU, 4 logical and 2 physical cor
 |          Linq_Enumerable_Value | Enumerable | 10000 | 82,607.698 ns | 719.1821 ns | 672.7234 ns |  1.33 |           - |           - |           - |               104 B |
 | Hyperlinq_Enumerable_Reference | Enumerable | 10000 | 28,343.399 ns | 109.2150 ns |  91.1995 ns |  0.46 |           - |           - |           - |                40 B |
 |     Hyperlinq_Enumerable_Value | Enumerable | 10000 | 14,884.507 ns |  50.8594 ns |  45.0855 ns |  0.24 |           - |           - |           - |                   - |
+
+## .Where(_ => true)
+
+|                         Method | Categories | Count |          Mean |         Error |        StdDev | Ratio | RatioSD | Gen 0/1k Op | Gen 1/1k Op | Gen 2/1k Op | Allocated Memory/Op |
+|------------------------------- |----------- |------ |--------------:|--------------:|--------------:|------:|--------:|------------:|------------:|------------:|--------------------:|
+|                     **Linq_Array** |      **Array** |     **0** |      **16.49 ns** |     **0.0657 ns** |     **0.0513 ns** |  **1.00** |    **0.00** |           **-** |           **-** |           **-** |                   **-** |
+|                Hyperlinq_Array |      Array |     0 |      16.47 ns |     0.2031 ns |     0.1801 ns |  1.00 |    0.01 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|                      Linq_List |       List |     0 |      39.37 ns |     0.1590 ns |     0.1328 ns |  1.00 |    0.00 |      0.0343 |           - |           - |                72 B |
+|                 Hyperlinq_List |       List |     0 |      17.65 ns |     0.1680 ns |     0.1489 ns |  0.45 |    0.00 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|                     Linq_Range |      Range |     0 |      43.71 ns |     0.3858 ns |     0.3609 ns |  1.00 |    0.00 |      0.0266 |           - |           - |                56 B |
+|                Hyperlinq_Range |      Range |     0 |      19.77 ns |     0.1055 ns |     0.0824 ns |  0.45 |    0.00 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|      Linq_Enumerable_Reference | Enumerable |     0 |      52.83 ns |     0.1870 ns |     0.1658 ns |  1.00 |    0.00 |      0.0457 |           - |           - |                96 B |
+|          Linq_Enumerable_Value | Enumerable |     0 |      60.35 ns |     0.3799 ns |     0.3368 ns |  1.14 |    0.01 |      0.0495 |           - |           - |               104 B |
+| Hyperlinq_Enumerable_Reference | Enumerable |     0 |      29.65 ns |     0.3137 ns |     0.2934 ns |  0.56 |    0.01 |      0.0190 |           - |           - |                40 B |
+|     Hyperlinq_Enumerable_Value | Enumerable |     0 |      30.69 ns |     0.2492 ns |     0.2209 ns |  0.58 |    0.00 |      0.0114 |           - |           - |                24 B |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|                     **Linq_Array** |      **Array** |   **100** |     **748.84 ns** |     **2.9751 ns** |     **2.4844 ns** |  **1.00** |    **0.00** |      **0.0219** |           **-** |           **-** |                **48 B** |
+|                Hyperlinq_Array |      Array |   100 |     458.67 ns |     8.0420 ns |     7.1291 ns |  0.61 |    0.01 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|                      Linq_List |       List |   100 |     900.45 ns |     7.1612 ns |     6.6986 ns |  1.00 |    0.00 |      0.0334 |           - |           - |                72 B |
+|                 Hyperlinq_List |       List |   100 |     863.10 ns |    13.5405 ns |    12.6658 ns |  0.96 |    0.02 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|                     Linq_Range |      Range |   100 |   1,287.70 ns |    23.9443 ns |    21.2260 ns |  1.00 |    0.00 |      0.0439 |           - |           - |                96 B |
+|                Hyperlinq_Range |      Range |   100 |     456.30 ns |     3.4350 ns |     3.2131 ns |  0.35 |    0.01 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|      Linq_Enumerable_Reference | Enumerable |   100 |   1,311.05 ns |    23.1865 ns |    21.6886 ns |  1.00 |    0.00 |      0.0439 |           - |           - |                96 B |
+|          Linq_Enumerable_Value | Enumerable |   100 |   1,402.79 ns |    26.8939 ns |    25.1565 ns |  1.07 |    0.03 |      0.0477 |           - |           - |               104 B |
+| Hyperlinq_Enumerable_Reference | Enumerable |   100 |   1,058.47 ns |     9.5398 ns |     7.9662 ns |  0.81 |    0.01 |      0.0172 |           - |           - |                40 B |
+|     Hyperlinq_Enumerable_Value | Enumerable |   100 |     457.39 ns |     2.6459 ns |     2.2094 ns |  0.35 |    0.01 |      0.0110 |           - |           - |                24 B |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|                     **Linq_Array** |      **Array** | **10000** |  **70,403.68 ns** |   **360.0149 ns** |   **319.1438 ns** |  **1.00** |    **0.00** |           **-** |           **-** |           **-** |                **48 B** |
+|                Hyperlinq_Array |      Array | 10000 |  40,450.38 ns |   200.4784 ns |   177.7189 ns |  0.57 |    0.00 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|                      Linq_List |       List | 10000 |  85,081.98 ns |   937.2198 ns |   830.8210 ns |  1.00 |    0.00 |           - |           - |           - |                72 B |
+|                 Hyperlinq_List |       List | 10000 |  81,692.71 ns |   394.0878 ns |   368.6299 ns |  0.96 |    0.01 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|                     Linq_Range |      Range | 10000 | 117,321.98 ns |   954.9839 ns |   846.5684 ns |  1.00 |    0.00 |           - |           - |           - |                96 B |
+|                Hyperlinq_Range |      Range | 10000 |  42,343.99 ns |   534.2281 ns |   499.7173 ns |  0.36 |    0.01 |           - |           - |           - |                   - |
+|                                |            |       |               |               |               |       |         |             |             |             |                     |
+|      Linq_Enumerable_Reference | Enumerable | 10000 | 121,918.87 ns | 1,975.1476 ns | 1,750.9169 ns |  1.00 |    0.00 |           - |           - |           - |                96 B |
+|          Linq_Enumerable_Value | Enumerable | 10000 | 129,875.86 ns |   571.7857 ns |   506.8731 ns |  1.07 |    0.01 |           - |           - |           - |               104 B |
+| Hyperlinq_Enumerable_Reference | Enumerable | 10000 | 100,867.16 ns |   292.9202 ns |   273.9978 ns |  0.83 |    0.01 |           - |           - |           - |                40 B |
+|     Hyperlinq_Enumerable_Value | Enumerable | 10000 |  42,374.92 ns |   257.5108 ns |   228.2766 ns |  0.35 |    0.01 |           - |           - |           - |                24 B |
