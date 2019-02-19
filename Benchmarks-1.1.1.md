@@ -345,7 +345,7 @@ Intel Core i5-7360U CPU 2.30GHz (Kaby Lake), 1 CPU, 4 logical and 2 physical cor
 | Hyperlinq_Enumerable_Reference | Enumerable | 10000 | 70,529.2213 ns | 1,319.9269 ns | 1,170.0808 ns | 70,181.4166 ns |  0.95 |    0.02 |     62.3779 |           - |           - |            131448 B |
 |     Hyperlinq_Enumerable_Value | Enumerable | 10000 | 26,635.2054 ns |   146.8848 ns |   130.2096 ns | 26,700.5657 ns |  0.36 |    0.00 |     62.4695 |           - |           - |            131408 B |
 
-## .Select()
+## .Select(item => item)
 
 |                         Method | Categories | Count |          Mean |         Error |        StdDev | Ratio | RatioSD | Gen 0/1k Op | Gen 1/1k Op | Gen 2/1k Op | Allocated Memory/Op |
 |------------------------------- |----------- |------ |--------------:|--------------:|--------------:|------:|--------:|------------:|------------:|------------:|--------------------:|
@@ -391,7 +391,7 @@ Intel Core i5-7360U CPU 2.30GHz (Kaby Lake), 1 CPU, 4 logical and 2 physical cor
 | Hyperlinq_Enumerable_Reference | Enumerable | 10000 |  67,588.18 ns |   435.3242 ns |   385.9036 ns |  0.63 |    0.01 |           - |           - |           - |                40 B |
 |     Hyperlinq_Enumerable_Value | Enumerable | 10000 |  26,424.79 ns |   191.7918 ns |   179.4022 ns |  0.25 |    0.00 |           - |           - |           - |                   - |
 
-## .Select().Count()
+## .Select(item => item).Count()
 
 |                         Method | Categories | Count |          Mean |       Error |      StdDev | Ratio | Gen 0/1k Op | Gen 1/1k Op | Gen 2/1k Op | Allocated Memory/Op |
 |------------------------------- |----------- |------ |--------------:|------------:|------------:|------:|------------:|------------:|------------:|--------------------:|
